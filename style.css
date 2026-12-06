@@ -11,3 +11,41 @@ dialog{border:0;padding:14px;background:#172019;color:var(--ink);border-radius:1
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.header nav{gap:14px}.hero{padding-block:38px;min-height:auto}.hero-title{margin-bottom:22px}.select,.entries,.chapter-layout{grid-template-columns:1fr}.world{min-height:300px}.world img{object-position:center 48%}.world-forest img{object-position:center 44%}.chapter{min-height:auto}.chapter-layout{gap:25px}}
 @media(max-width:365px){.wrap{width:calc(100% - 24px)}.header nav{gap:8px;font-size:.875rem}.brand{gap:6px}.brand img{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* The cover stage and its game selection strip. */
+.header{position:relative;z-index:2}
+.hero{position:relative;isolation:isolate;min-height:calc(100svh - 81px);padding:0;overflow:hidden;background:#161d18}
+.hero-art{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#151b17 8%,#151b17ee 30%,#151b174f 67%,transparent),linear-gradient(0deg,#151b17 1%,#151b1700 65%),url("assets/coffee-art.jpg") right 36% / auto 116% no-repeat}
+.hero-inner{min-height:inherit;display:grid;align-content:end;gap:clamp(38px,7vh,84px);padding-block:clamp(55px,8vh,106px) 30px}
+.hero-title{text-align:left;margin:0}
+.hero h1{font-size:clamp(3.25rem,8.6vw,7.7rem);line-height:.97;text-wrap:initial;text-shadow:0 6px 23px #151b1770}
+.hero-title>p:last-of-type{color:#f1dfc5;margin:24px 0}
+.hero .select{max-width:720px;gap:12px}
+.hero .world{min-height:90px;display:grid;grid-template-columns:92px 1fr;align-items:center;background:#171d18d9;backdrop-filter:blur(14px);border-radius:12px}
+.hero .world img{position:static;z-index:auto;width:92px;height:100%;max-height:100px;object-fit:cover}
+.hero .world:after{display:none}
+.hero .world-label{padding:11px 14px;gap:3px}
+.hero .world-label strong{font-size:clamp(1rem,2vw,1.35rem);letter-spacing:-.035em}
+.hero .world-label>span{font-size:.82rem}
+.trailer-button{min-height:44px;border:1px solid #fff9;padding:9px 16px;border-radius:8px;color:var(--ink);background:#1b2018bf;cursor:pointer;transition:transform .18s,border-color .18s}
+.trailer-button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.trailer-button:before{content:"";display:inline-block;border-left:9px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:8px}
+.media{background:#101814;padding-block:clamp(52px,8vw,108px);border-block:1px solid var(--line)}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.reels h3{margin:.6rem 0 0;font-size:1.2rem}.reel{width:100%;position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1d231c;cursor:pointer;transition:transform .2s,border-color .2s}
+.reel img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .3s;filter:brightness(.79)}
+.reel:hover{transform:translateY(-2px);border-color:var(--gold)}.reel:hover img{transform:scale(1.025)}
+.play-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-content:center;background:var(--gold);color:#161d18}
+.play-mark:after{content:"";border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+#trailer{width:min(94vw,940px);padding:16px}
+.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.player-head h2{font-size:clamp(1.15rem,3vw,1.8rem)}#trailer .close{margin:0}#trailer video{display:block;width:100%;max-height:70vh;background:#080c0a}.video-source{display:inline-flex;align-items:center;min-height:44px;color:var(--gold)}
+@media(max-width:760px){
+  .hero-art{background:linear-gradient(0deg,#151b17 1%,#151b17ed 36%,#151b1740 70%,transparent),url("assets/coffee-art.jpg") center top / 100% auto no-repeat}
+  .hero-inner{padding-top:clamp(185px,52vw,330px);gap:30px}
+  .hero h1{font-size:clamp(2.9rem,9vw,4.5rem)}
+  .hero-title>p:last-of-type{margin:16px 0}
+  .reels{grid-template-columns:1fr}
+  .header nav a{font-size:.83rem}.header nav{gap:10px}
+}
+@media(max-width:360px){.header .brand{font-size:.88rem}.header nav{gap:7px}.header nav a{font-size:.75rem}}

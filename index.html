@@ -18,24 +18,31 @@
   <a class="skip" href="#main">跳到内容</a>
   <header class="header wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" width="38" height="38" alt="">金牌工作室</a>
-    <nav aria-label="网站导航"><a href="#games">游戏作品</a><a href="#journal">开发手记</a></nav>
+    <nav aria-label="网站导航"><a href="#games">游戏作品</a><a href="#trailers">宣传视频</a><a href="#journal">开发手记</a></nav>
   </header>
   <main id="main">
-    <section class="hero wrap" id="top" data-enter>
-      <div class="hero-title">
-        <p class="eyebrow">GOLD MEDAL STUDIO</p>
-        <h1>今天想玩哪一款？</h1>
-        <p>在咖啡店里忙一阵，在山林里慢慢逛。</p>
-      </div>
-      <div class="select" id="games" aria-label="选择游戏">
-        <a class="world world-coffee" href="#coffee">
-          <img src="assets/coffee-art.jpg" alt="" width="900" height="900" fetchpriority="high">
-          <div class="world-label"><span>咖啡店经营</span><strong>金牌咖啡师</strong><span class="select-action">查看游戏</span></div>
-        </a>
-        <a class="world world-forest" href="#forest">
-          <img src="assets/forest-1.jpg" alt="" width="647" height="1150">
-          <div class="world-label"><span>山林探索与收集</span><strong>我在山里捡菌子</strong><span class="select-action">查看游戏</span></div>
-        </a>
+    <section class="hero" id="top" data-enter aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-title">
+          <p class="eyebrow">GOLD MEDAL STUDIO</p>
+          <h1 id="hero-title">开一家<br>自己的咖啡店。</h1>
+          <p>从第一张订单到最后一杯咖啡。<br>今天的吧台，由你掌勺。</p>
+          <div class="actions">
+            <a class="button" href="https://www.taptap.cn/app/1097744">去 TapTap 试玩</a>
+            <button class="trailer-button" type="button" data-trailer="coffee">播放宣传片</button>
+          </div>
+        </div>
+        <div class="select" id="games" aria-label="选择游戏作品">
+          <a class="world world-coffee" href="#coffee">
+            <img src="assets/coffee-art.jpg" alt="" width="512" height="512">
+            <span class="world-label"><span>咖啡店经营</span><strong>金牌咖啡师</strong></span>
+          </a>
+          <a class="world world-forest" href="#forest">
+            <img src="assets/forest-1.jpg" alt="" width="647" height="1150">
+            <span class="world-label"><span>山林探索与收集</span><strong>我在山里捡菌子</strong></span>
+          </a>
+        </div>
       </div>
     </section>
     <section class="chapter coffee" id="coffee">
@@ -64,6 +71,27 @@
         </div>
       </div>
     </section>
+    <section class="media" id="trailers">
+      <div class="wrap">
+        <h2>宣传视频</h2>
+        <div class="reels">
+          <article>
+            <button class="reel" type="button" data-trailer="coffee" aria-label="播放金牌咖啡师宣传视频">
+              <img src="assets/coffee-trailer.jpg" alt="" width="720" height="406" loading="lazy">
+              <span class="play-mark" aria-hidden="true"></span>
+            </button>
+            <h3>金牌咖啡师</h3>
+          </article>
+          <article>
+            <button class="reel" type="button" data-trailer="forest" aria-label="播放我在山里捡菌子宣传视频">
+              <img src="assets/forest-trailer.jpg" alt="" width="720" height="406" loading="lazy">
+              <span class="play-mark" aria-hidden="true"></span>
+            </button>
+            <h3>我在山里捡菌子</h3>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="journal wrap" id="journal">
       <h2>开发手记</h2>
       <div class="entries">
@@ -72,7 +100,15 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#top"><img src="assets/logo.png" width="38" height="38" alt="">金牌工作室</a><small>游戏截图来自 TapTap 游戏页。</small></footer>
+  <footer class="wrap"><a class="brand" href="#top"><img src="assets/logo.png" width="38" height="38" alt="">金牌工作室</a><small>游戏截图与宣传视频来自 TapTap 游戏页。</small></footer>
   <dialog id="viewer" aria-label="游戏截图大图"><button class="close" type="button" aria-label="关闭截图">×</button><img alt=""></dialog>
+  <dialog id="trailer" aria-labelledby="trailer-title">
+    <div class="player-head">
+      <h2 id="trailer-title"></h2>
+      <button class="close" type="button" aria-label="关闭视频">×</button>
+    </div>
+    <video controls playsinline preload="none"></video>
+    <a class="video-source">在 TapTap 查看游戏</a>
+  </dialog>
 </body>
 </html>
