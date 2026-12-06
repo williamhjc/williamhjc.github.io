@@ -149,7 +149,7 @@ dialog[open] img { animation: picture-open .22s ease-out both; }
   to { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cabinet .world { animation: card-enter .38s ease-out both; }
+  .cabinet .world { animation: card-enter .38s ease-out backwards; }
   .cabinet .world + .world { animation-delay: .16s; }
   .world:is(:hover, :focus-visible) .cover::after { animation: cover-scan .66s ease-out both; }
 }
