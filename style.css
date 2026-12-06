@@ -112,3 +112,44 @@ dialog .close { display: block; margin: 0 0 8px auto; min-width: 44px; min-heigh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Cover edges and motion borrow the pace of a game-poster reveal. */
+.cabinet { position: relative; }
+.cabinet-bar h2 { display: inline-flex; align-items: center; gap: 10px; }
+.cabinet-bar h2::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 55% 100%, 0 100%);
+}
+.cover { position: relative; }
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, #fff5cd70 48%, transparent 64%);
+  transform: translateX(-115%);
+  pointer-events: none;
+}
+.world-label { position: relative; border-left: 3px solid var(--accent); }
+.world:focus-visible { border-color: var(--accent); }
+.world:active { transform: translateY(2px); }
+.start { transition: background-color .2s, color .2s; }
+.world:is(:hover, :focus-visible) .start { background: var(--accent); color: var(--bg); }
+dialog[open] img { animation: picture-open .22s ease-out both; }
+@keyframes cover-scan { to { transform: translateX(115%); } }
+@keyframes card-enter {
+  from { transform: translateY(10px); filter: brightness(.72); }
+  to { transform: translateY(0); filter: brightness(1); }
+}
+@keyframes picture-open {
+  from { opacity: .65; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cabinet .world { animation: card-enter .38s ease-out both; }
+  .cabinet .world + .world { animation-delay: .16s; }
+  .world:is(:hover, :focus-visible) .cover::after { animation: cover-scan .66s ease-out both; }
+}
